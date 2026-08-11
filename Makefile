@@ -36,12 +36,12 @@ $(THIS_ASSIGNMENT).pdf: $(TEX_DEPENDENCIES)
 	# 4. Withdraw and remove the temp directory
 	mkdir -p ./temp_tex_no_solutions
 	cp -a ./tex/* ./temp_tex_no_solutions/
-	cd ./temp_tex_no_solutions ; \
-	find "./" -name "*.tex" -exec sed -i -e '/.*START CODE HERE.*/,/.*END CODE HERE.*/{//!d;}' {} + ; \
-	find "./" -name "*.tex" -exec sed -i -e '/.*BEGIN_HIDE.*/,/.*END_HIDE.*/{//!d;}' {} + ; \
-	find "./" -name "*.tex" -exec sed -i -e '/SOLUTION ALERT/{N;d;}' {} + ; \
-	latexmk -jobname="$(THIS_ASSIGNMENT)" && latexmk -jobname="$(THIS_ASSIGNMENT)" -c ; \
-	cd .. ; \
+	cd ./temp_tex_no_solutions && \
+	find "./" -name "*.tex" -exec sed -i -e '/.*START CODE HERE.*/,/.*END CODE HERE.*/{//!d;}' {} + && \
+	find "./" -name "*.tex" -exec sed -i -e '/.*BEGIN_HIDE.*/,/.*END_HIDE.*/{//!d;}' {} + && \
+	find "./" -name "*.tex" -exec sed -i -e '/SOLUTION ALERT/{N;d;}' {} + && \
+	latexmk -jobname="$(THIS_ASSIGNMENT)" && latexmk -jobname="$(THIS_ASSIGNMENT)" -c && \
+	cd .. && \
 	rm -rf ./temp_tex_no_solutions
 
 clean:

@@ -24,7 +24,7 @@ For assignment development, it is best if you work on a local environment with `
 
 ### Colab + `uv`
 If your prefer Colab as your development environment, we have a tutorial [video](https://drive.google.com/file/d/11C4dHUx1jyzS0IfHeT4Ua_CS0LiAbyWy/view?usp=sharing) that will help you get started. For the Python package manager in the Colab environment, we offer support for both `uv` and `conda` with again preference for `uv`. 
-- [How to setup Colab environment?]()
+- [How to setup Colab environment?](https://drive.google.com/file/d/11C4dHUx1jyzS0IfHeT4Ua_CS0LiAbyWy/view?usp=sharing)
 
 ## Setting Up Virtual Environment
 
@@ -97,6 +97,7 @@ Run the autograder locally using the following terminal command within the
 `src/` subdirectory:
 
 ```bash
+# from src folder
 $ python grader.py
 ```
 
@@ -114,5 +115,6 @@ For debugging purposes, a single unit test can be run locally.  For example, you
 can run the test case `3a-0-basic` using the following terminal command within
 the `src/` subdirectory:
 ```
-(XCS_ENV) $ python grader.py 3a-0-basic
+# from src folder
+$ python grader.py 3a-0-basic
 ```

@@ -12,5 +12,5 @@ $max_repeat = 100;
 add_cus_dep('pytex','tex',0,'py2tex');
 sub py2tex {
   rdb_ensure_file($rule, "../src/points.json");
-  system("python py2tex.py \"$_[0].pytex\" \"$_[0].tex\"");
+  system("python3 py2tex.py \"$_[0].pytex\" \"$_[0].tex\"");
 }
