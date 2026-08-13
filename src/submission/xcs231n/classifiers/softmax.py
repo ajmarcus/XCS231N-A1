@@ -34,14 +34,16 @@ def softmax_loss_naive(W, X, y, reg):
 
         # compute the probabilities in numerically stable way
         scores -= np.max(scores)
+        log_sum_exp = np.log(np.sum(np.exp(scores)))
+        loss += -scores[y[i]] + log_sum_exp
+
         p = np.exp(scores)
         p /= p.sum()  # normalize
-        logp = np.log(p)
 
-        loss -= logp[y[i]]  # negative log probability is the loss
-
-        # ### START CODE HERE ###
-        # ### END CODE HERE ###
+    # ### START CODE HERE ###
+        dW[:, :] += np.outer(X[i], p)
+        dW[:, y[i]] -= X[i]
+    # ### END CODE HERE ###
 
     # normalized hinge loss plus regularization
     loss = loss / num_train + reg * np.sum(W * W)
@@ -55,6 +57,8 @@ def softmax_loss_naive(W, X, y, reg):
     # code above to compute the gradient.                                       #
     #############################################################################
     # ### START CODE HERE ###
+    dW /= num_train
+    dW += 2 * reg * W
     # ### END CODE HERE ###
 
     return loss, dW
@@ -76,6 +80,14 @@ def softmax_loss_vectorized(W, X, y, reg):
     # result in loss.                                                           #
     #############################################################################
     # ### START CODE HERE ###
+    num_train = X.shape[0]
+    scores = X.dot(W)
+    scores -= np.max(scores, axis=1, keepdims=True)
+    exp_scores = np.exp(scores)
+    log_sum_exp = np.log(np.sum(exp_scores, axis=1))
+    data_loss = np.sum(-scores[np.arange(num_train), y].ravel() + log_sum_exp) / num_train
+    loss = data_loss + reg * np.sum(W * W)
+    probs = exp_scores / np.sum(exp_scores, axis=1, keepdims=True)
     # ### END CODE HERE ###
 
     #############################################################################
@@ -88,6 +100,10 @@ def softmax_loss_vectorized(W, X, y, reg):
     # loss.                                                                     #
     #############################################################################
     # ### START CODE HERE ###
+    dscores = probs.copy()
+    dscores[np.arange(num_train), y] -= 1
+    dscores /= num_train
+    dW = X.T.dot(dscores) + 2 * reg * W
     # ### END CODE HERE ###
 
     return loss, dW

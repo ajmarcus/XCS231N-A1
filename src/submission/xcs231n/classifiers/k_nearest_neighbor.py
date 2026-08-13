@@ -77,6 +77,7 @@ class KNearestNeighbor(object):
                 # not use a loop over dimension, nor use np.linalg.norm().          #
                 #####################################################################
                 # ### START CODE HERE ###
+                dists[i, j] = np.sqrt(np.sum((X[i] - self.X_train[j]) ** 2))
                 # ### END CODE HERE ###
         return dists
 
@@ -99,6 +100,7 @@ class KNearestNeighbor(object):
             # Do not use np.linalg.norm().                                        #
             #######################################################################
             # ### START CODE HERE ###
+            dists[i] = np.sqrt(np.sum((X[i] - self.X_train) ** 2, axis=1))
             # ### END CODE HERE ###
         return dists
 
@@ -127,6 +129,10 @@ class KNearestNeighbor(object):
         #       Use of the fact that (x - y)**2 = x**2 + y**2 - 2*x*y           #
         #########################################################################
         # ### START CODE HERE ###
+        test_sq = np.sum(X**2, axis=1)[:, None]
+        train_sq = np.sum(self.X_train**2, axis=1)[None, :]
+        cross = X @ self.X_train.T
+        dists = np.sqrt(np.maximum(test_sq + train_sq - 2 * cross, 0))
         # ### END CODE HERE ###
         return dists
 
@@ -157,6 +163,7 @@ class KNearestNeighbor(object):
             # Hint: Look up the function numpy.argsort.                             #
             #########################################################################
             # ### START CODE HERE ###
+            closest_y = self.y_train[np.argsort(dists[i])[:k]]
             # ### END CODE HERE ###
             #########################################################################
             # TODO:                                                                 #
@@ -166,6 +173,7 @@ class KNearestNeighbor(object):
             # label.                                                                #
             #########################################################################
             # ### START CODE HERE ###
+            y_pred[i] = np.argmax(np.bincount(closest_y.astype(int)))
             # ### END CODE HERE ###
 
         return y_pred
