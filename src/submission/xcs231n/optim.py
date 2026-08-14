@@ -68,6 +68,8 @@ def sgd_momentum(w, dw, config=None):
     # the next_w variable. You should also use and update the velocity v.     #
     ###########################################################################
     # ### START CODE HERE ###
+    v = config["momentum"] * v - config["learning_rate"] * dw
+    next_w = w + v
     # ### END CODE HERE ###
     ###########################################################################
     #                             END OF YOUR CODE                            #
@@ -103,6 +105,9 @@ def rmsprop(w, dw, config=None):
     # config['cache'].                                                        #
     ###########################################################################
     # ### START CODE HERE ###
+    cache = config["decay_rate"] * config["cache"] + (1 - config["decay_rate"]) * dw**2
+    next_w = w - config["learning_rate"] * dw / (np.sqrt(cache) + config["epsilon"])
+    config["cache"] = cache
     # ### END CODE HERE ###
     ###########################################################################
     #                             END OF YOUR CODE                            #
@@ -145,9 +150,13 @@ def adam(w, dw, config=None):
     # using it in any calculations.                                           #
     ###########################################################################
     # ### START CODE HERE ###
+    config["t"] += 1
+    m = config["beta1"] * config["m"] + (1 - config["beta1"]) * dw
+    v = config["beta2"] * config["v"] + (1 - config["beta2"]) * dw**2
+    m_hat = m / (1 - config["beta1"]**config["t"])
+    v_hat = v / (1 - config["beta2"]**config["t"])
+    next_w = w - config["learning_rate"] * m_hat / (np.sqrt(v_hat) + config["epsilon"])
+    config["m"] = m
+    config["v"] = v
     # ### END CODE HERE ###
-    ###########################################################################
-    #                             END OF YOUR CODE                            #
-    ###########################################################################
-
     return next_w, config
